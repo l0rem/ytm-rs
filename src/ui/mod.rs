@@ -2568,9 +2568,10 @@ fn too_big(size: egui::Vec2, monitor: egui::Vec2) -> bool {
 /// Whether this is the installed or the portable app, or the .deb, the Arch package or
 /// a Flatpak (which only say a new version is out): updates only apply there. It
 /// can't change while running, and the check touches the disk, so it runs once.
+/// Local build: never. We update by hand from source (AGENTS.md), so no update checks,
+/// downloads or installs on any platform.
 fn updatable() -> bool {
-    static UPDATABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *UPDATABLE.get_or_init(|| crate::update::installed() || crate::update::portable_dir().is_some() || crate::update::packaged())
+    false
 }
 
 pub fn fmt_time(secs: u32) -> String {
